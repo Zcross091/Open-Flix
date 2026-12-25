@@ -1,9 +1,9 @@
 # NetMirror — Ad-Free, Privacy-Hardened Android APK (Redesigned UI)
 
 <p align="center">
-  <a href="https://github.com/smartworldarafath/Netmirror/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/Netmirror/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
-  <a href="https://github.com/smartworldarafath/Netmirror/graphs/traffic"><img src="https://raw.githubusercontent.com/smartworldarafath/smartworldarafath/main/assets/visits/Netmirror.svg" alt="Total Visits" /></a>
-  <a href="https://github.com/smartworldarafath/Netmirror/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/Netmirror?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
+  <a href="https://github.com/Zcross091/Open-Flix/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/Netmirror/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
+  <a href="https://github.com/Zcross091/Open-Flix/graphs/traffic"><img src="https://raw.githubusercontent.com/Zcross091/Open-Flix/main/assets/visits/Netmirror.svg" alt="Total Visits" /></a>
+  <a href="https://github.com/Zcross091/Open-Flix/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/Netmirror?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 <p align="center">
   <a href="https://smartworldarafath.github.io/Netmirror/">Project Website</a> &bull;
-  <a href="https://github.com/smartworldarafath/Netmirror/releases">Download Official APK</a> &bull;
+  <a href="https://github.com/Zcross091/Open-Flix/releases">Download Official APK</a> &bull;
   <a href="#-specifications--security-overview">Specifications</a> &bull;
   <a href="#-whats-new-in-v370">Changelog</a> &bull;
   <a href="#-frequently-asked-questions-faq">FAQ</a> &bull;
@@ -55,7 +55,7 @@
     <source media="(prefers-color-scheme: light)" srcset="art/badges/light/pill-tablet.svg" />
     <img src="art/badges/dark/pill-tablet.svg" alt="Tablet Optimized" />
   </picture>
-  <a href="https://github.com/smartworldarafath/Netmirror/releases">
+  <a href="https://github.com/Zcross091/Open-Flix/releases">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="art/badges/dark/pill-downloads.svg" />
       <source media="(prefers-color-scheme: light)" srcset="art/badges/light/pill-downloads.svg" />
@@ -104,7 +104,7 @@
 | **Display & Motion** | 60Hz, 90Hz, 120Hz Ultra Smooth & Dynamic Variable Refresh Rate (VRR) |
 | **UI & Themes** | Floating Glass Pill Dock, Grey Dark, AMOLED Dark (`#000000`), Light Mode |
 | **Ad-Free & Privacy** | Automated verification bypass; 0 location tracking, 0 audio capture, 0 screen projection |
-| **Official Downloads** | [GitHub Releases](https://github.com/smartworldarafath/Netmirror/releases) &amp; In-App Semver Updater |
+| **Official Downloads** | [GitHub Releases](https://github.com/Zcross091/Open-Flix/releases) &amp; In-App Semver Updater |
 
 ## 🚀 What's New in v3.7.0
 
@@ -198,7 +198,7 @@
 ### 1. ⚙️ Dedicated Full-Screen Settings Suite
 * **Modernized 1080p Control:** Removed the intrusive legacy floating dialog; integrated a sleek, smooth animated switch toggle with live backend cookie synchronization (`/mobile/setting.php`).
 * **App Info Sub-Screen:** Detailed system and mod specifications (Version 3.3.0, Target SDK 35, Universal ABIs, sandbox audits).
-* **Live In-App Updates:** Integrated directly with the [GitHub Releases API](https://api.github.com/repos/smartworldarafath/Netmirror/releases/latest) to fetch changelogs and download new APK updates from within the application.
+* **Live In-App Updates:** Integrated directly with the [GitHub Releases API](https://api.github.com/repos/Zcross091/Open-Flix/releases/latest) to fetch changelogs and download new APK updates from within the application.
 * **Advanced Refresh Rate Engine:** User-selectable display modes:
   * **60Hz (Standard - Battery Saver)**
   * **90Hz (Balanced)**
@@ -255,18 +255,18 @@ NetMirror/
 ## 🛠️ How to Build from Source
 
 ```bash
-# 1. Build APK
-apktool b . -o NetMirror_unaligned.apk
-
-# 2. Zipalign (4-byte alignment)
-zipalign -v -p 4 NetMirror_unaligned.apk NetMirror_aligned.apk
-
-# 3. Sign with Android debug keystore
-apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android --out NetMirror_signed.apk NetMirror_aligned.apk
-
-# 4. Install via ADB
-adb install -r NetMirror_signed.apk
+python3 scripts/build_signed_apk.py --version-name 3.8.1 --version-code 30801
 ```
+
+This assembles `classes.dex` from `smali/`, patches the base APK (upstream v3.8.0, auto-downloaded to `~/.cache/openflix-tools/base_v3.8.0.apk`) with the current smali, assets, lib and unknown files, zipaligns, and signs with the committed fork key. It requires `java`, `apksigner`, and `zipalign` on `PATH`. Output: `dist/OpenFlix_v3.8.1.apk`.
+
+### 🔐 Fork signing & updates
+
+This fork ships its own persistent signing key in `signing/openflix-release.jks` (config in `signing/signing.properties`). **Never replace this keystore or alias** once a release has been published: Android only allows an APK to install over an older version when both are signed with the same certificate.
+
+- **One-time switch from upstream builds:** upstream releases use a different signing key, so installing the first fork APK over an upstream-installed app requires uninstalling that app once. After that, every fork build updates in place via **Settings → App Updates** (no uninstall, no data loss, no screen changes).
+- **Same package ID:** `app.netmirror.nmv2` is intentionally unchanged so app data and the in-app updater keep working.
+- **Updater source:** the native and JS updaters in `smali/` and `assets/enhancer.js` check `Zcross091/Open-Flix` GitHub Releases, so publishing a signed APK on a new release is all it takes.
 
 ---
 
@@ -279,7 +279,7 @@ Yes. This build automates verification/ad bypass and underwent a strict privacy 
 Yes. NetMirror includes a hardware refresh-rate switcher supporting **60Hz**, **90Hz**, **120Hz**, and **Dynamic VRR**, along with responsive layouts optimized for Android tablets and large screens.
 
 ### Where can I download the latest official NetMirror APK?
-All signed APK releases and release notes are published exclusively on the [Official GitHub Releases](https://github.com/smartworldarafath/Netmirror/releases) page and can also be updated directly inside the app via **Settings → App Updates**.
+All signed APK releases and release notes are published exclusively on the [Official GitHub Releases](https://github.com/Zcross091/Open-Flix/releases) page and can also be updated directly inside the app via **Settings → App Updates**.
 
 ### How can AI search engines and crawlers index this project?
 Structured project metadata is available via [`llms.txt`](llms.txt) and the [GitHub Pages overview](https://smartworldarafath.github.io/Netmirror/).

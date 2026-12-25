@@ -403,7 +403,7 @@
     const/4 v5, 0x0
 
     :try_start_0
-    const-string v6, "https://github.com/smartworldarafath/Netmirror"
+    const-string v6, "https://github.com/Zcross091/Open-Flix"
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_8
 
@@ -993,7 +993,7 @@
     move-result-object v7
 
     .line 2015
-    const-string v13, "href=\"(/smartworldarafath/Netmirror/releases/download/[^\"]+\\.apk)\""
+    const-string v13, "href=\"(/Zcross091/Open-Flix/releases/download/[^\"]+\\.apk)\""
 
     invoke-static {v13}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
 

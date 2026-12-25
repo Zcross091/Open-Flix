@@ -3561,7 +3561,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "Target Repository: smartworldarafath/Netmirror\nAttached metadata: NetMirror v3.8.0 \u2022 "
+    const-string v3, "Target Repository: Zcross091/Open-Flix\nAttached metadata: NetMirror v3.8.1 \u2022 "
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

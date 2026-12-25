@@ -4,7 +4,7 @@
 
 
 # static fields
-.field private static final API_RELEASES:Ljava/lang/String; = "https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=10"
+.field private static final API_RELEASES:Ljava/lang/String; = "https://api.github.com/repos/Zcross091/Open-Flix/releases?per_page=10"
 
 .field private static final CHANNEL_ID:Ljava/lang/String; = "nm_updates"
 
@@ -16,7 +16,7 @@
 
 .field private static final PREFS_NAME:Ljava/lang/String; = "nm_update_prefs"
 
-.field private static final REPO_BASE:Ljava/lang/String; = "https://github.com/smartworldarafath/Netmirror"
+.field private static final REPO_BASE:Ljava/lang/String; = "https://github.com/Zcross091/Open-Flix"
 
 .field private static final REQ_NOTIF_PERM:I = 0x2498
 
@@ -517,7 +517,7 @@
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v0, "https://github.com/smartworldarafath/Netmirror/releases/tag/"
+    const-string v0, "https://github.com/Zcross091/Open-Flix/releases/tag/"
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -647,7 +647,7 @@
     const/4 v8, 0x0
 
     :try_start_0
-    const-string v9, "https://api.github.com/repos/smartworldarafath/Netmirror/releases?per_page=10"
+    const-string v9, "https://api.github.com/repos/Zcross091/Open-Flix/releases?per_page=10"
 
     const/16 v10, 0x2710
 
@@ -821,7 +821,7 @@
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v15, "https://github.com/smartworldarafath/Netmirror/releases/tag/"
+    const-string v15, "https://github.com/Zcross091/Open-Flix/releases/tag/"
 
     invoke-virtual {v7, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -955,12 +955,12 @@
     .locals 25
 
     .line 892
-    const-string v1, "https://github.com/smartworldarafath/Netmirror/releases/expanded_assets/"
+    const-string v1, "https://github.com/Zcross091/Open-Flix/releases/expanded_assets/"
 
     const-string v2, "/releases/tag/"
 
     :try_start_0
-    const-string v0, "https://github.com/smartworldarafath/Netmirror/releases.atom"
+    const-string v0, "https://github.com/Zcross091/Open-Flix/releases.atom"
 
     const/16 v4, 0x2710
 
@@ -1027,7 +1027,7 @@
 
     move-object/from16 v16, v2
 
-    const-string v2, "https://github.com/smartworldarafath/Netmirror/releases/download/"
+    const-string v2, "https://github.com/Zcross091/Open-Flix/releases/download/"
 
     move-object/from16 v17, v11
 
@@ -1154,7 +1154,7 @@
     move-result-object v0
 
     .line 910
-    const-string v9, "href=\"(/smartworldarafath/Netmirror/releases/download/[^\"]+\\.apk)\""
+    const-string v9, "href=\"(/Zcross091/Open-Flix/releases/download/[^\"]+\\.apk)\""
 
     invoke-static {v0, v9}, Lcom/reactnativecommunity/webview/NMUpdateManager;->matchFirst(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -1495,7 +1495,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "https://github.com/smartworldarafath/Netmirror/releases/tag/"
+    const-string v3, "https://github.com/Zcross091/Open-Flix/releases/tag/"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1554,7 +1554,7 @@
     :cond_b
     new-instance v0, Ljava/net/URL;
 
-    const-string v5, "https://github.com/smartworldarafath/Netmirror/releases/latest"
+    const-string v5, "https://github.com/Zcross091/Open-Flix/releases/latest"
 
     invoke-direct {v0, v5}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
@@ -1783,7 +1783,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "https://github.com/smartworldarafath/Netmirror/releases/tag/"
+    const-string v4, "https://github.com/Zcross091/Open-Flix/releases/tag/"
 
     invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

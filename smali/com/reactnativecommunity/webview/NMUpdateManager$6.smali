@@ -140,7 +140,7 @@
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "https://github.com/smartworldarafath/Netmirror/releases/tag/"
+    const-string v1, "https://github.com/Zcross091/Open-Flix/releases/tag/"
 
     invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
