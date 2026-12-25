@@ -1,6 +1,6 @@
-# NetMirror Performance, Battery & Thermal Hygiene Rules (Permanent)
+# OpenFlix Performance, Battery & Thermal Hygiene Rules (Permanent)
 
-All future updates to NetMirror (Android Mobile, Android TV, and Windows) MUST pass these rules without compromising UI design, Liquid Glass defaults (`160 / 0.00 / 3.00 / 0.00 / 0.88 / 2.8`), or animation smoothness.
+All future updates to OpenFlix (Android Mobile, Android TV, and Windows) MUST pass these rules without compromising UI design, Liquid Glass defaults (`160 / 0.00 / 3.00 / 0.00 / 0.88 / 2.8`), or animation smoothness.
 
 ## 1. Zero Idle GPU/CPU Loops
 - Never run continuous `requestAnimationFrame` loops when an animation has settled or when `document.hidden` is true.

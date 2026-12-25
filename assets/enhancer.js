@@ -1,7 +1,7 @@
 /**
- * NetMirror Native UI, Theme, Library & Motion Engine v3.7.0 (Stable)
+ * OpenFlix Native UI, Theme, Library & Motion Engine v3.7.0 (Stable)
  * - Authoritative Android Native Back Gesture & Overlay Stack
- * - Animated Icon-Origin Profile Popup ("Netmirror Activated Successfully")
+ * - Animated Icon-Origin Profile Popup ("OpenFlix Activated Successfully")
  * - Tri-Mode Theme Engine + Follow System (Grey Dark, AMOLED Dark, Light Mode)
  * - Nested Settings + Downloads (Full Offline UI Parity & HLS Playback) + Beta Testing + Advanced
  * - Smooth Sliding Tab Pill, Animated Like/Save Red Fills & Transparent-Blur Seasons Popup
@@ -23,8 +23,8 @@
   // ==========================================
   function getSystemIsDark() {
     try {
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.isSystemDarkMode === 'function') {
-        return !!window.NetMirrorNative.isSystemDarkMode();
+      if (window.OpenFlixNative && typeof window.OpenFlixNative.isSystemDarkMode === 'function') {
+        return !!window.OpenFlixNative.isSystemDarkMode();
       }
     } catch (e) {}
     try {
@@ -66,8 +66,8 @@
 
   function hydratePrefsFromNative() {
     try {
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.getUiPrefs === 'function') {
-        const raw = window.NetMirrorNative.getUiPrefs();
+      if (window.OpenFlixNative && typeof window.OpenFlixNative.getUiPrefs === 'function') {
+        const raw = window.OpenFlixNative.getUiPrefs();
         if (raw && raw.trim().startsWith('{')) {
           const p = JSON.parse(raw);
           if (typeof p.theme === 'string' || p.lg) {
@@ -86,7 +86,7 @@
 
   function savePrefsToNative() {
     try {
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.saveUiPrefs === 'function') {
+      if (window.OpenFlixNative && typeof window.OpenFlixNative.saveUiPrefs === 'function') {
         let lgObj = null;
         try { lgObj = JSON.parse(localStorage.getItem('nm_lg_config') || 'null'); } catch (e2) {}
         const out = {
@@ -102,7 +102,7 @@
           betaEnabled: localStorage.getItem('nm_beta_enabled') === '1',
           lg: lgObj || getLgConfig()
         };
-        window.NetMirrorNative.saveUiPrefs(JSON.stringify(out));
+        window.OpenFlixNative.saveUiPrefs(JSON.stringify(out));
       }
     } catch (e) {}
   }
@@ -738,8 +738,8 @@
       const json = JSON.stringify(arr);
       localStorage.setItem(key, json);
       const nativeKey = key === 'nm_history' ? 'nm_history_v1' : (key === 'nm_saved' ? 'nm_saved_v1' : (key === 'nm_likes' ? 'nm_likes_v1' : ''));
-      if (nativeKey && window.NetMirrorNative && typeof window.NetMirrorNative.syncLibraryFromJs === 'function') {
-        window.NetMirrorNative.syncLibraryFromJs(nativeKey, json);
+      if (nativeKey && window.OpenFlixNative && typeof window.OpenFlixNative.syncLibraryFromJs === 'function') {
+        window.OpenFlixNative.syncLibraryFromJs(nativeKey, json);
       }
       return true;
     } catch (e) {
@@ -747,8 +747,8 @@
         try {
           const sl = JSON.stringify(arr.slice(0, 50));
           localStorage.setItem(key, sl);
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.syncLibraryFromJs === 'function') {
-            window.NetMirrorNative.syncLibraryFromJs('nm_history_v1', sl);
+          if (window.OpenFlixNative && typeof window.OpenFlixNative.syncLibraryFromJs === 'function') {
+            window.OpenFlixNative.syncLibraryFromJs('nm_history_v1', sl);
           }
           return true;
         } catch (e2) {}
@@ -771,8 +771,8 @@
       const nativeKey = k + '_v1';
       try {
         const localRaw = localStorage.getItem(k);
-        if (localRaw && window.NetMirrorNative && window.NetMirrorNative.syncLibraryFromJs) {
-          window.NetMirrorNative.syncLibraryFromJs(nativeKey, localRaw);
+        if (localRaw && window.OpenFlixNative && window.OpenFlixNative.syncLibraryFromJs) {
+          window.OpenFlixNative.syncLibraryFromJs(nativeKey, localRaw);
         }
       } catch (e) {}
     });
@@ -4352,7 +4352,7 @@
     }
     html.nm-loader-active .open-support,
     html.nm-loader-active .info2,
-    html.nm-loader-active a[href*="netmirror.gg"],
+    html.nm-loader-active a[href*="openflix.gg"],
     html.nm-loader-active div[style*="z-index:999999"] {
       display: none !important;
       visibility: hidden !important;
@@ -6571,8 +6571,8 @@
   }
 
   function showToast(msg) {
-    if (window.NetMirrorNative && window.NetMirrorNative.showToast) {
-      window.NetMirrorNative.showToast(msg);
+    if (window.OpenFlixNative && window.OpenFlixNative.showToast) {
+      window.OpenFlixNative.showToast(msg);
       return;
     }
     const el = ensureToast();
@@ -7117,7 +7117,7 @@
     let lastOpenedKey = '';
 
     function getBridge() {
-      return window.NetMirrorNative || null;
+      return window.OpenFlixNative || null;
     }
 
     function fetchListNative() {
@@ -8067,8 +8067,8 @@
         showToast(res.liked ? 'Added to Likes' : 'Removed from Likes');
       };
       shareBtn.onclick = function () {
-        const msg = 'Watch "' + libItem.title + '" on NetMirror';
-        if (window.NetMirrorNative && window.NetMirrorNative.shareText) window.NetMirrorNative.shareText(msg);
+        const msg = 'Watch "' + libItem.title + '" on OpenFlix';
+        if (window.OpenFlixNative && window.OpenFlixNative.shareText) window.OpenFlixNative.shareText(msg);
         else copyToClipboard(msg, 'Title copied');
       };
 
@@ -8314,8 +8314,8 @@
       if (el) el.classList.remove('active');
       if (document.body) document.body.classList.remove('nm-player-active', 'nm-op-portrait', 'nm-op-landscape', 'nm-op-inline');
       if (typeof window.__NM_SYNC_OFFLINE_WATCH_BTN__ === 'function') window.__NM_SYNC_OFFLINE_WATCH_BTN__('closed');
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
-        try { window.NetMirrorNative.exitVideoPlayer(); } catch (e) {}
+      if (window.OpenFlixNative && typeof window.OpenFlixNative.exitVideoPlayer === 'function') {
+        try { window.OpenFlixNative.exitVideoPlayer(); } catch (e) {}
       }
       const odm = document.getElementById('nm-offline-detail-modal');
       if (!odm || !odm.classList.contains('active')) setDockHidden(false);
@@ -8384,8 +8384,8 @@
         ccBtn.style.color = '#e50914';
         const tr = subTrackList[idx];
         const fileName = tr && tr.file ? tr.file : 'sub.vtt';
-        if (idx === 0 && fileName === 'sub.vtt' && window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadedSubtitleVtt === 'function') {
-          parsedSubCues = parseVttCues(window.NetMirrorNative.getDownloadedSubtitleVtt(item.id));
+        if (idx === 0 && fileName === 'sub.vtt' && window.OpenFlixNative && typeof window.OpenFlixNative.getDownloadedSubtitleVtt === 'function') {
+          parsedSubCues = parseVttCues(window.OpenFlixNative.getDownloadedSubtitleVtt(item.id));
           ccBtn.style.display = (subTrackList.length || parsedSubCues.length) ? 'inline-flex' : 'none';
           return;
         }
@@ -8396,8 +8396,8 @@
               if (txt) {
                 parsedSubCues = parseVttCues(txt);
                 ccBtn.style.display = 'inline-flex';
-              } else if (idx === 0 && window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadedSubtitleVtt === 'function') {
-                parsedSubCues = parseVttCues(window.NetMirrorNative.getDownloadedSubtitleVtt(item.id));
+              } else if (idx === 0 && window.OpenFlixNative && typeof window.OpenFlixNative.getDownloadedSubtitleVtt === 'function') {
+                parsedSubCues = parseVttCues(window.OpenFlixNative.getDownloadedSubtitleVtt(item.id));
               }
             })
             .catch(function () {});
@@ -8525,8 +8525,8 @@
 
       el.querySelector('#nm-op-back').onclick = closeOfflinePlayer;
       el.querySelector('#nm-op-fs').onclick = function () {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
-          try { window.NetMirrorNative.toggleVideoOrientation(); } catch (e) {}
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.toggleVideoOrientation === 'function') {
+          try { window.OpenFlixNative.toggleVideoOrientation(); } catch (e) {}
         }
         setTimeout(syncOfflinePlayerBounds, 90);
         setTimeout(syncOfflinePlayerBounds, 280);
@@ -8593,8 +8593,8 @@
       setDockHidden(true);
       syncOfflinePlayerBounds();
       setTimeout(syncOfflinePlayerBounds, 60);
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
-        try { window.NetMirrorNative.enterVideoPlayer(); } catch (e) {}
+      if (window.OpenFlixNative && typeof window.OpenFlixNative.enterVideoPlayer === 'function') {
+        try { window.OpenFlixNative.enterVideoPlayer(); } catch (e) {}
       }
 
       const streamUrl = base + '/dl/' + encodeURIComponent(item.id) + '/' + (item.isMp4 ? 'media.mp4' : 'master.m3u8');
@@ -9029,7 +9029,7 @@
         hdr.innerHTML = `
           <div class="nm-off-toprow">
             <div class="nm-off-brand">
-              <img src="${NM_APP_ICON_URI}" alt="NetMirror" class="nm-app-brand-img" />
+              <img src="${NM_APP_ICON_URI}" alt="OpenFlix" class="nm-app-brand-img" />
               <div class="nm-off-badge"><span class="nm-off-dot"></span><span>Offline Mode</span></div>
             </div>
             <div class="nm-off-actions">
@@ -9067,8 +9067,8 @@
         const offUpdBtn = hdr.querySelector('#nm-off-update-btn');
         if (offUpdBtn) {
           offUpdBtn.onclick = function () {
-            if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
-              window.NetMirrorNative.openAppUpdates();
+            if (window.OpenFlixNative && typeof window.OpenFlixNative.openAppUpdates === 'function') {
+              window.OpenFlixNative.openAppUpdates();
             } else {
               createSettingsDOM();
               openSubpage('nm-sub-updates');
@@ -9081,8 +9081,8 @@
             mountOfflineCanvasOverlay({ showDownloadsBtn: true });
           } else if (typeof window.__NM_TRY_GO_ONLINE__ === 'function') {
             window.__NM_TRY_GO_ONLINE__();
-          } else if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
-            window.NetMirrorNative.tryGoOnline();
+          } else if (window.OpenFlixNative && typeof window.OpenFlixNative.tryGoOnline === 'function') {
+            window.OpenFlixNative.tryGoOnline();
           } else {
             window.location.href = getSavedOnlineHomeUrl();
           }
@@ -9227,9 +9227,9 @@
     if (it) NMDownloads.openOfflineDetails(it);
   };
   window.__NM_OPEN_DOWNLOADS__ = function () {
-    if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettingsSubpage === 'function') {
+    if (window.OpenFlixNative && typeof window.OpenFlixNative.openNativeSettingsSubpage === 'function') {
       try {
-        window.NetMirrorNative.openNativeSettingsSubpage('downloads');
+        window.OpenFlixNative.openNativeSettingsSubpage('downloads');
         return;
       } catch (e) {}
     }
@@ -9331,8 +9331,8 @@
   }
 
   window.__NM_TRY_GO_ONLINE__ = function () {
-    if (window.NetMirrorNative && typeof window.NetMirrorNative.tryGoOnline === 'function') {
-      window.NetMirrorNative.tryGoOnline();
+    if (window.OpenFlixNative && typeof window.OpenFlixNative.tryGoOnline === 'function') {
+      window.OpenFlixNative.tryGoOnline();
     } else {
       window.location.href = getSavedOnlineHomeUrl();
     }
@@ -9396,7 +9396,7 @@
     }
 
     const ctx = eng.ctx;
-    const MSG = ['Loading', 'Loading server', 'Loading content', 'Loading NetMirror'];
+    const MSG = ['Loading', 'Loading server', 'Loading content', 'Loading OpenFlix'];
     const img = new Image();
     let ready = false, glow = null, sw = null, sx = null;
     let t0 = performance.now(), mode = 'load', finT = 0, pr0 = 0, ci = -1;
@@ -9627,7 +9627,7 @@
       const lbl = document.createElement('div');
       lbl.className = 'nm-loader-text';
       lbl.id = 'nm-loader-text';
-      lbl.textContent = 'Connecting NetMirror v' + NM_VERSION + '...';
+      lbl.textContent = 'Connecting OpenFlix v' + NM_VERSION + '...';
 
       const note = document.createElement('div');
       note.className = 'nm-loader-note';
@@ -9648,8 +9648,8 @@
       updLoaderBtn.style.cssText = 'margin-top:12px;padding:7px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:999px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.88);font-size:12px;font-weight:600;cursor:pointer;';
       updLoaderBtn.textContent = 'Check App Updates';
       updLoaderBtn.onclick = function () {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.openAppUpdates === 'function') {
-          window.NetMirrorNative.openAppUpdates();
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.openAppUpdates === 'function') {
+          window.OpenFlixNative.openAppUpdates();
         } else {
           createSettingsDOM();
           openSubpage('nm-sub-updates');
@@ -9814,8 +9814,8 @@
           try { sessionStorage.removeItem('nm_bypass_autoretry_count'); } catch (e) {}
           updateLoaderProgress('Loading catalog...', 100);
           getActiveOnlineOrigin();
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.flushCookies === 'function') {
-            try { window.NetMirrorNative.flushCookies(); } catch (e) {}
+          if (window.OpenFlixNative && typeof window.OpenFlixNative.flushCookies === 'function') {
+            try { window.OpenFlixNative.flushCookies(); } catch (e) {}
           }
           let navDelay = 80;
           if (loaderAnimControl && typeof loaderAnimControl.finish === 'function') {
@@ -9874,9 +9874,9 @@
       <div id="nm-profile-card">
         <button type="button" id="nm-profile-close" aria-label="Close">✕</button>
         <div class="nm-app-icon-box" style="width:82px;height:82px;border-radius:20px;margin-bottom:16px;">
-          <img src="${NM_APP_ICON_URI}" alt="NetMirror" />
+          <img src="${NM_APP_ICON_URI}" alt="OpenFlix" />
         </div>
-        <div id="nm-profile-title">Netmirror Activated Successfully</div>
+        <div id="nm-profile-title">OpenFlix Activated Successfully</div>
         <div id="nm-profile-sub">✓ Active • v${NM_VERSION} (${NM_CHANNEL})</div>
       </div>
     `;
@@ -10314,8 +10314,8 @@
     if (!document.body || document.getElementById('nm-settings-screen')) return;
 
     const isHdOn = document.cookie.indexOf('hd=on') !== -1;
-    const apkSize = (window.NetMirrorNative && window.NetMirrorNative.getApkSizeMb)
-      ? window.NetMirrorNative.getApkSizeMb()
+    const apkSize = (window.OpenFlixNative && window.OpenFlixNative.getApkSizeMb)
+      ? window.OpenFlixNative.getApkSizeMb()
       : '';
     const sizeText = apkSize ? ' • ' + apkSize : '';
 
@@ -10775,9 +10775,9 @@
       <div class="nm-content">
         <div class="nm-info-hero">
           <div class="nm-app-icon-box">
-            <img src="${NM_APP_ICON_URI}" alt="NetMirror Icon" />
+            <img src="${NM_APP_ICON_URI}" alt="OpenFlix Icon" />
           </div>
-          <div class="nm-info-name">NetMirror</div>
+          <div class="nm-info-name">OpenFlix</div>
           <div class="nm-info-ver-row">
             <span class="nm-info-ver-text">Version ${NM_VERSION} (Build ${NM_BUILD})</span>
             <span class="nm-pill-badge">✓ ${NM_CHANNEL}</span>
@@ -10790,7 +10790,7 @@
             <div class="nm-spec-icon">${ICONS.pkg}</div>
             <div class="nm-item-text">
               <div class="nm-item-title">Package Name</div>
-              <div class="nm-item-subtitle">app.netmirror.nmv2</div>
+              <div class="nm-item-subtitle">app.openflix.nmv2</div>
             </div>
             <div class="nm-item-vsep" style="margin-right:10px;margin-left:10px;"></div>
             <div class="nm-copy-btn" aria-label="Copy package name">${ICONS.copy}</div>
@@ -10830,7 +10830,7 @@
             <div class="nm-upd-circle ok">${ICONS.check}</div>
             <div class="nm-item-text">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="nm-item-title" style="margin-bottom:0;">NetMirror v${NM_VERSION}</span>
+                <span class="nm-item-title" style="margin-bottom:0;">OpenFlix v${NM_VERSION}</span>
                 <span class="nm-pill-badge green">✓ Installed</span>
               </div>
               <div class="nm-item-subtitle" id="nm-installed-sub" style="margin-top:4px;">Currently active build on this device${sizeText}</div>
@@ -11438,8 +11438,8 @@
       let allowWifi = true;
       let allowCellular = true;
       try {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.getDownloadNetworkPrefs === 'function') {
-          const parsed = JSON.parse(window.NetMirrorNative.getDownloadNetworkPrefs() || '{}');
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.getDownloadNetworkPrefs === 'function') {
+          const parsed = JSON.parse(window.OpenFlixNative.getDownloadNetworkPrefs() || '{}');
           if (typeof parsed.allowWifi === 'boolean') allowWifi = parsed.allowWifi;
           if (typeof parsed.allowCellular === 'boolean') allowCellular = parsed.allowCellular;
           return { allowWifi, allowCellular };
@@ -11469,9 +11469,9 @@
         localStorage.setItem('nm_dl_wifi', allowWifi ? '1' : '0');
         localStorage.setItem('nm_dl_cellular', allowCellular ? '1' : '0');
       } catch (e) {}
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.setDownloadNetworkPrefs === 'function') {
+      if (window.OpenFlixNative && typeof window.OpenFlixNative.setDownloadNetworkPrefs === 'function') {
         try {
-          window.NetMirrorNative.setDownloadNetworkPrefs(JSON.stringify({
+          window.OpenFlixNative.setDownloadNetworkPrefs(JSON.stringify({
             allowWifi: !!allowWifi,
             allowCellular: !!allowCellular
           }));
@@ -11599,8 +11599,8 @@
     });
     document.getElementById('nm-btn-app-updates').addEventListener('click', function () {
       const sub = document.getElementById('nm-installed-sub');
-      if (sub && window.NetMirrorNative && window.NetMirrorNative.getApkSizeMb) {
-        const mb = window.NetMirrorNative.getApkSizeMb();
+      if (sub && window.OpenFlixNative && window.OpenFlixNative.getApkSizeMb) {
+        const mb = window.OpenFlixNative.getApkSizeMb();
         sub.textContent = 'Currently active build on this device' + (mb ? ' • ' + mb : '');
       }
       openSubpage('nm-sub-updates');
@@ -11608,8 +11608,8 @@
     });
     function readPreferredHz() {
       try {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.getPreferredRefreshRate === 'function') {
-          return String(window.NetMirrorNative.getPreferredRefreshRate());
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.getPreferredRefreshRate === 'function') {
+          return String(window.OpenFlixNative.getPreferredRefreshRate());
         }
       } catch (e) {}
       try {
@@ -11621,8 +11621,8 @@
 
     function readAssistiveEnabled() {
       try {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.isAssistiveButtonEnabled === 'function') {
-          return !!window.NetMirrorNative.isAssistiveButtonEnabled();
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.isAssistiveButtonEnabled === 'function') {
+          return !!window.OpenFlixNative.isAssistiveButtonEnabled();
         }
       } catch (e) {}
       try {
@@ -11676,8 +11676,8 @@
       sButtonToggle.addEventListener('change', function () {
         const nextVal = !!sButtonToggle.checked;
         try { localStorage.setItem('nm_assistive_sbutton', nextVal ? '1' : '0'); } catch (e) {}
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.setAssistiveButtonEnabled === 'function') {
-          try { window.NetMirrorNative.setAssistiveButtonEnabled(nextVal); } catch (e) {}
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.setAssistiveButtonEnabled === 'function') {
+          try { window.OpenFlixNative.setAssistiveButtonEnabled(nextVal); } catch (e) {}
         }
         syncAssistiveUI();
         showToast(nextVal ? 'S-Button turned on' : 'S-Button turned off');
@@ -12250,7 +12250,7 @@
 
     // App Info Copy & Menu
     document.getElementById('nm-copy-pkg-row').addEventListener('click', function () {
-      copyToClipboard('app.netmirror.nmv2', 'Package name copied');
+      copyToClipboard('app.openflix.nmv2', 'Package name copied');
     });
     document.getElementById('nm-info-menu-btn').addEventListener('click', function (e) {
       e.stopPropagation();
@@ -12262,7 +12262,7 @@
     document.getElementById('nm-info-copy-all').addEventListener('click', function () {
       closeDropdowns();
       copyToClipboard(
-        'NetMirror v' + NM_VERSION + ' (Build ' + NM_BUILD + ' - ' + NM_CHANNEL + ')\nPackage: app.netmirror.nmv2\nTarget SDK: Android 15 (API 35)\nDeveloper: smartworldarafath',
+        'OpenFlix v' + NM_VERSION + ' (Build ' + NM_BUILD + ' - ' + NM_CHANNEL + ')\nPackage: app.openflix.nmv2\nTarget SDK: Android 15 (API 35)\nDeveloper: smartworldarafath',
         'App details copied'
       );
     });
@@ -12278,8 +12278,8 @@
     document.getElementById('nm-upd-github-btn').addEventListener('click', function () {
       closeDropdowns();
       const url = 'https://github.com/Zcross091/Open-Flix/releases';
-      if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
-        window.NetMirrorNative.downloadUpdate(url);
+      if (window.OpenFlixNative && window.OpenFlixNative.downloadUpdate) {
+        window.OpenFlixNative.downloadUpdate(url);
       } else {
         window.open(url, '_blank');
       }
@@ -12360,8 +12360,8 @@
         `;
         document.getElementById('nm-upd-notes').textContent = release.body || 'New release available on GitHub.';
         document.getElementById('nm-download-update-btn').addEventListener('click', function () {
-          if (window.NetMirrorNative && window.NetMirrorNative.downloadUpdate) {
-            window.NetMirrorNative.downloadUpdate(downloadUrl);
+          if (window.OpenFlixNative && window.OpenFlixNative.downloadUpdate) {
+            window.OpenFlixNative.downloadUpdate(downloadUrl);
           } else {
             window.open(downloadUrl, '_blank');
           }
@@ -12381,10 +12381,10 @@
         } catch (e) {}
       }
 
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.checkGithubReleases === 'function') {
+      if (window.OpenFlixNative && typeof window.OpenFlixNative.checkGithubReleases === 'function') {
         setTimeout(function () {
           try {
-            const raw = window.NetMirrorNative.checkGithubReleases();
+            const raw = window.OpenFlixNative.checkGithubReleases();
             const parsed = JSON.parse(raw || '{}');
             if (parsed && parsed.ok && parsed.tag_name) {
               try { localStorage.setItem('nm_cached_gh_release', JSON.stringify({ ts: Date.now(), data: parsed })); } catch (e) {}
@@ -12438,8 +12438,8 @@
     function initRefreshRateUI() {
       let savedRate = '90';
       try {
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.getPreferredRefreshRate === 'function') {
-          savedRate = String(window.NetMirrorNative.getPreferredRefreshRate());
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.getPreferredRefreshRate === 'function') {
+          savedRate = String(window.OpenFlixNative.getPreferredRefreshRate());
         } else {
           savedRate = localStorage.getItem('nm_pref_hz') || '90';
         }
@@ -12453,8 +12453,8 @@
         item.addEventListener('click', function () {
           const target = item.getAttribute('data-rate');
           const intRate = parseInt(target, 10);
-          if (window.NetMirrorNative && window.NetMirrorNative.setRefreshRate) {
-            const success = window.NetMirrorNative.setRefreshRate(intRate);
+          if (window.OpenFlixNative && window.OpenFlixNative.setRefreshRate) {
+            const success = window.OpenFlixNative.setRefreshRate(intRate);
             if (success) {
               try { localStorage.setItem('nm_pref_hz', target); } catch (e) {}
               highlightRefreshRate(target);
@@ -12677,7 +12677,7 @@
         const jid = _activeHoldJobId;
         closeDlHoldModal();
         if (!jid) return;
-        const br = window.NetMirrorNative;
+        const br = window.OpenFlixNative;
         if (br && typeof br.deleteMediaDownloads === 'function') {
           try { br.deleteMediaDownloads(JSON.stringify([jid])); } catch (e) {}
         }
@@ -13173,10 +13173,10 @@
           const item = getModalCurrentItem();
           const shareOrigin = getActiveOnlineOrigin();
           const shareMsg = item
-            ? 'Watch "' + item.title + '" on NetMirror: ' + shareOrigin + '/mobile/home'
-            : 'Watch on NetMirror: ' + shareOrigin + '/mobile/home';
-          if (window.NetMirrorNative && window.NetMirrorNative.shareText) {
-            window.NetMirrorNative.shareText(shareMsg);
+            ? 'Watch "' + item.title + '" on OpenFlix: ' + shareOrigin + '/mobile/home'
+            : 'Watch on OpenFlix: ' + shareOrigin + '/mobile/home';
+          if (window.OpenFlixNative && window.OpenFlixNative.shareText) {
+            window.OpenFlixNative.shareText(shareMsg);
           } else {
             copyToClipboard(shareMsg, 'Share link copied');
           }
@@ -13302,7 +13302,7 @@
         const activeJobId = dlBtn.dataset ? dlBtn.dataset.nmJobId : '';
         if (activeJobId && !dlBtn.classList.contains('downloadStart')) {
           const st = dlBtn.dataset.nmJobStatus || '';
-          const br = window.NetMirrorNative;
+          const br = window.OpenFlixNative;
           if (br) {
             try {
               if (st === 'paused' || st === 'error' || st === 'waiting_network') {
@@ -13393,8 +13393,8 @@
           const p = document.getElementById('player');
           if (p && !p.classList.contains('hide')) {
             document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
-            if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
-              try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
+            if (window.OpenFlixNative && typeof window.OpenFlixNative.exitVideoPlayer === 'function') {
+              try { window.OpenFlixNative.exitVideoPlayer(); } catch (err) {}
             }
             p.classList.add('hide');
             if (document.body) document.body.classList.remove('overflow3');
@@ -13456,8 +13456,8 @@
           }
           recordWatchHistory(videoId);
           neutralizeLegacyRotation();
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
-            try { window.NetMirrorNative.enterVideoPlayer(); } catch (err) {}
+          if (window.OpenFlixNative && typeof window.OpenFlixNative.enterVideoPlayer === 'function') {
+            try { window.OpenFlixNative.enterVideoPlayer(); } catch (err) {}
           }
           const res = origPlay.apply(this, arguments);
           applyBlurIntensity(getBlurIntensityPx());
@@ -13907,9 +13907,9 @@
         const sec = Number(btn.getAttribute('data-section'));
         if (sec === 3) {
           window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
+          if (window.OpenFlixNative && typeof window.OpenFlixNative.openNativeSettings === 'function') {
             try {
-              window.NetMirrorNative.openNativeSettings();
+              window.OpenFlixNative.openNativeSettings();
               updateDockIndicator(3);
               return;
             } catch (err) {}
@@ -13956,9 +13956,9 @@
         if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
 
         window.__NM_LAST_ROUTE_IDX__ = getRouteSectionIndex();
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.openNativeSettings === 'function') {
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.openNativeSettings === 'function') {
           try {
-            window.NetMirrorNative.openNativeSettings();
+            window.OpenFlixNative.openNativeSettings();
             updateDockIndicator(3);
             return;
           } catch (err) {}
@@ -14053,8 +14053,8 @@
           box.classList.add('nm-rot-anim');
           setTimeout(function () { box.classList.remove('nm-rot-anim'); }, 450);
         }
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.toggleVideoOrientation === 'function') {
-          try { window.NetMirrorNative.toggleVideoOrientation(); } catch (err) {}
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.toggleVideoOrientation === 'function') {
+          try { window.OpenFlixNative.toggleVideoOrientation(); } catch (err) {}
         }
         setTimeout(function () {
           syncPlayerOrientationClasses();
@@ -14078,8 +14078,8 @@
         const alreadyActive = pEl && !pEl.classList.contains('hide');
         if (alreadyActive && e.target.closest('.model-btn-play')) return;
         neutralizeLegacyRotation();
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.enterVideoPlayer === 'function') {
-          try { window.NetMirrorNative.enterVideoPlayer(); } catch (err) {}
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.enterVideoPlayer === 'function') {
+          try { window.OpenFlixNative.enterVideoPlayer(); } catch (err) {}
         }
         const bottomNav = document.querySelector('.bottom-navigation-container');
         if (bottomNav) {
@@ -14092,8 +14092,8 @@
       if (e.target.closest('.btn-payer-back')) {
         document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
         syncModalPlayButtonState('closed');
-        if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
-          try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
+        if (window.OpenFlixNative && typeof window.OpenFlixNative.exitVideoPlayer === 'function') {
+          try { window.OpenFlixNative.exitVideoPlayer(); } catch (err) {}
         }
         const bottomNav = document.querySelector('.bottom-navigation-container');
         if (bottomNav) {
@@ -14138,9 +14138,9 @@
     }
 
     // -3.5 Native Settings screen/subpage active?
-    if (window.NetMirrorNative && typeof window.NetMirrorNative.closeNativeSettingsIfOpen === 'function') {
+    if (window.OpenFlixNative && typeof window.OpenFlixNative.closeNativeSettingsIfOpen === 'function') {
       try {
-        if (window.NetMirrorNative.closeNativeSettingsIfOpen()) return true;
+        if (window.OpenFlixNative.closeNativeSettingsIfOpen()) return true;
       } catch (err) {}
     }
 
@@ -14203,8 +14203,8 @@
     if (isPlayerVisible || hasJw || (document.body && document.body.classList.contains('overflow3'))) {
       document.body.classList.remove('nm-player-portrait', 'nm-player-landscape', 'nm-player-inline');
       syncModalPlayButtonState('closed');
-      if (window.NetMirrorNative && typeof window.NetMirrorNative.exitVideoPlayer === 'function') {
-        try { window.NetMirrorNative.exitVideoPlayer(); } catch (err) {}
+      if (window.OpenFlixNative && typeof window.OpenFlixNative.exitVideoPlayer === 'function') {
+        try { window.OpenFlixNative.exitVideoPlayer(); } catch (err) {}
       }
       const backBtn = document.querySelector('.btn-payer-back');
       if (backBtn) {
@@ -14250,8 +14250,8 @@
     }
 
     // 8. Root Home -> Exit cleanly
-    if (window.NetMirrorNative && window.NetMirrorNative.exitApp) {
-      window.NetMirrorNative.exitApp();
+    if (window.OpenFlixNative && window.OpenFlixNative.exitApp) {
+      window.OpenFlixNative.exitApp();
       return true;
     }
     return false;
@@ -14289,7 +14289,7 @@
         const img = logos[i];
         if (!img) continue;
         const orig = img.getAttribute('data-nm-orig-src') || img.getAttribute('src') || '';
-        const isDefaultN = !orig || /nf2|icon_x192|netflix|netmirror|n-logo/i.test(orig) || orig.indexOf('data:image/webp;base64,') === 0;
+        const isDefaultN = !orig || /nf2|icon_x192|netflix|openflix|n-logo/i.test(orig) || orig.indexOf('data:image/webp;base64,') === 0;
         if (!isDefaultN) {
           if (img.hasAttribute('data-nm-app-icon')) img.removeAttribute('data-nm-app-icon');
           continue;
@@ -14301,7 +14301,7 @@
           img.setAttribute('src', NM_APP_ICON_URI);
         }
         img.setAttribute('data-nm-app-icon', '1');
-        img.alt = 'NetMirror';
+        img.alt = 'OpenFlix';
       }
     } catch (e) {}
   }
@@ -14401,8 +14401,8 @@
       window.addEventListener('offline', function () {
         const isOfflinePage = !!(document.body && document.body.hasAttribute('data-nm-offline'));
         if (!isOfflinePage) {
-          if (window.NetMirrorNative && typeof window.NetMirrorNative.enterOfflineMode === 'function') {
-            try { window.NetMirrorNative.enterOfflineMode(); return; } catch (e) {}
+          if (window.OpenFlixNative && typeof window.OpenFlixNative.enterOfflineMode === 'function') {
+            try { window.OpenFlixNative.enterOfflineMode(); return; } catch (e) {}
           }
           mountOfflineCanvasOverlay({ showDownloadsBtn: true });
         }

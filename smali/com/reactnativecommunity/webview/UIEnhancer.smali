@@ -143,11 +143,11 @@
     :goto_0
     if-eqz v0, :cond_2
 
-    new-instance v1, Lcom/reactnativecommunity/webview/NetMirrorBridge;
+    new-instance v1, Lcom/reactnativecommunity/webview/OpenFlixBridge;
 
-    invoke-direct {v1, v0}, Lcom/reactnativecommunity/webview/NetMirrorBridge;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v1, v0}, Lcom/reactnativecommunity/webview/OpenFlixBridge;-><init>(Landroid/app/Activity;)V
 
-    const-string v2, "NetMirrorNative"
+    const-string v2, "OpenFlixNative"
 
     invoke-virtual {p0, v1, v2}, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
 

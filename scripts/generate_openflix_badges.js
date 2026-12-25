@@ -144,7 +144,7 @@ function buildLiquidGlassPillSvg(cfg, mode) {
 
 async function fetchJson(url) {
   const headers = {
-    'User-Agent': 'NetMirror-Badge-Updater',
+    'User-Agent': 'OpenFlix-Badge-Updater',
     Accept: 'application/vnd.github+json',
   };
   if (process.env.GITHUB_TOKEN) {
@@ -175,7 +175,7 @@ async function fetchLiveVisitors() {
   try {
     const res = await fetch(
       `https://komarev.com/ghpvc/?username=${encodeURIComponent(VISITOR_KEY)}&label=Total%20Visitors&color=blueviolet&style=flat-square`,
-      { headers: { 'User-Agent': 'NetMirror-Badge-Updater' } }
+      { headers: { 'User-Agent': 'OpenFlix-Badge-Updater' } }
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const svg = await res.text();

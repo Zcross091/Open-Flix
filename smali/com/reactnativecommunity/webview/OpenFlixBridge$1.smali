@@ -1,6 +1,6 @@
-.class Lcom/reactnativecommunity/webview/NetMirrorBridge$1;
+.class Lcom/reactnativecommunity/webview/OpenFlixBridge$1;
 .super Ljava/lang/Object;
-.source "NetMirrorBridge.java"
+.source "OpenFlixBridge.java"
 
 # interfaces
 .implements Ljava/lang/Runnable;
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/reactnativecommunity/webview/NetMirrorBridge;->showToast(Ljava/lang/String;)V
+    value = Lcom/reactnativecommunity/webview/OpenFlixBridge;->showToast(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic this$0:Lcom/reactnativecommunity/webview/NetMirrorBridge;
+.field final synthetic this$0:Lcom/reactnativecommunity/webview/OpenFlixBridge;
 
 .field final synthetic val$message:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NetMirrorBridge;Ljava/lang/String;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/OpenFlixBridge;Ljava/lang/String;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -44,9 +44,9 @@
     .end annotation
 
     .line 39
-    iput-object p1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$1;->this$0:Lcom/reactnativecommunity/webview/NetMirrorBridge;
+    iput-object p1, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge$1;->this$0:Lcom/reactnativecommunity/webview/OpenFlixBridge;
 
-    iput-object p2, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$1;->val$message:Ljava/lang/String;
+    iput-object p2, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge$1;->val$message:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -60,13 +60,13 @@
 
     .line 43
     :try_start_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$1;->this$0:Lcom/reactnativecommunity/webview/NetMirrorBridge;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge$1;->this$0:Lcom/reactnativecommunity/webview/OpenFlixBridge;
 
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->-$$Nest$fgetmActivity(Lcom/reactnativecommunity/webview/NetMirrorBridge;)Landroid/app/Activity;
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/OpenFlixBridge;->-$$Nest$fgetmActivity(Lcom/reactnativecommunity/webview/OpenFlixBridge;)Landroid/app/Activity;
 
     move-result-object v0
 
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$1;->val$message:Ljava/lang/String;
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge$1;->val$message:Ljava/lang/String;
 
     const/4 v2, 0x0
 

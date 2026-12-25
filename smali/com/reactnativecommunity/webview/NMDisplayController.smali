@@ -20,7 +20,7 @@
 
 .field private static final KEY_REFRESH_RATE:Ljava/lang/String; = "display_refresh_rate"
 
-.field private static final PREFS_NAME:Ljava/lang/String; = "NetMirrorSettings"
+.field private static final PREFS_NAME:Ljava/lang/String; = "OpenFlixSettings"
 
 .field private static sActivityRef:Ljava/lang/ref/WeakReference;
     .annotation system Ldalvik/annotation/Signature;
@@ -669,7 +669,7 @@
     .line 226
     :goto_0
     :try_start_1
-    const-string v2, "NetMirrorSettings"
+    const-string v2, "OpenFlixSettings"
 
     invoke-virtual {p0, v2, v1}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
@@ -1267,7 +1267,7 @@
     .line 306
     :cond_0
     :try_start_0
-    const-string v0, "NetMirrorSettings"
+    const-string v0, "OpenFlixSettings"
 
     const/4 v1, 0x0
 
@@ -1428,7 +1428,7 @@
     .line 528
     :cond_0
     :try_start_0
-    const-string v1, "NetMirrorSettings"
+    const-string v1, "OpenFlixSettings"
 
     invoke-virtual {p0, v1, v0}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 
@@ -2834,7 +2834,7 @@
     .line 538
     :cond_0
     :try_start_0
-    const-string v0, "NetMirrorSettings"
+    const-string v0, "OpenFlixSettings"
 
     const/4 v1, 0x0
 
@@ -2896,7 +2896,7 @@
 
     .line 275
     :try_start_0
-    const-string v1, "NetMirrorSettings"
+    const-string v1, "OpenFlixSettings"
 
     invoke-virtual {p0, v1, v0}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 

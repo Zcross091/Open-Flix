@@ -76,6 +76,9 @@ def patch_version(axml: bytes, version_name: str, version_code: int) -> bytes:
     if name_idx is None:
         name_idx = len(strings)
         strings.append(version_name)
+    for i, s in enumerate(strings):
+        if s == "app.netmirror.nmv2":
+            strings[i] = "app.openflix.nmv2"
     new_pool_chunk = build_string_pool(pool, strings)
     rest = axml[pool_end:]
     data = bytearray(axml[:8] + new_pool_chunk + rest)

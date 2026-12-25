@@ -1,12 +1,12 @@
-.class public Lcom/reactnativecommunity/webview/NetMirrorBridge;
+.class public Lcom/reactnativecommunity/webview/OpenFlixBridge;
 .super Ljava/lang/Object;
-.source "NetMirrorBridge.java"
+.source "OpenFlixBridge.java"
 
 
 # static fields
 .field private static final KEY_REFRESH_RATE:Ljava/lang/String; = "display_refresh_rate"
 
-.field private static final PREFS_NAME:Ljava/lang/String; = "NetMirrorSettings"
+.field private static final PREFS_NAME:Ljava/lang/String; = "OpenFlixSettings"
 
 
 # instance fields
@@ -16,18 +16,18 @@
 
 
 # direct methods
-.method static bridge synthetic -$$Nest$fgetmActivity(Lcom/reactnativecommunity/webview/NetMirrorBridge;)Landroid/app/Activity;
+.method static bridge synthetic -$$Nest$fgetmActivity(Lcom/reactnativecommunity/webview/OpenFlixBridge;)Landroid/app/Activity;
     .locals 0
 
-    iget-object p0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object p0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     return-object p0
 .end method
 
-.method static bridge synthetic -$$Nest$fgetmPrefs(Lcom/reactnativecommunity/webview/NetMirrorBridge;)Landroid/content/SharedPreferences;
+.method static bridge synthetic -$$Nest$fgetmPrefs(Lcom/reactnativecommunity/webview/OpenFlixBridge;)Landroid/content/SharedPreferences;
     .locals 0
 
-    iget-object p0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mPrefs:Landroid/content/SharedPreferences;
+    iget-object p0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mPrefs:Landroid/content/SharedPreferences;
 
     return-object p0
 .end method
@@ -39,12 +39,12 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 27
-    iput-object p1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iput-object p1, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/reactnativecommunity/webview/NMDownloadManager;->init(Landroid/content/Context;)V
 
     .line 28
-    const-string v0, "NetMirrorSettings"
+    const-string v0, "OpenFlixSettings"
 
     const/4 v1, 0x0
 
@@ -52,7 +52,7 @@
 
     move-result-object p1
 
-    iput-object p1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mPrefs:Landroid/content/SharedPreferences;
+    iput-object p1, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mPrefs:Landroid/content/SharedPreferences;
 
     .line 29
     return-void
@@ -77,7 +77,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -95,7 +95,7 @@
     .end annotation
 
     .line 150
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_1
 
@@ -105,11 +105,11 @@
 
     .line 151
     :cond_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
-    new-instance v1, Lcom/reactnativecommunity/webview/NetMirrorBridge$3;
+    new-instance v1, Lcom/reactnativecommunity/webview/OpenFlixBridge$3;
 
-    invoke-direct {v1, p0, p1}, Lcom/reactnativecommunity/webview/NetMirrorBridge$3;-><init>(Lcom/reactnativecommunity/webview/NetMirrorBridge;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lcom/reactnativecommunity/webview/OpenFlixBridge$3;-><init>(Lcom/reactnativecommunity/webview/OpenFlixBridge;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -127,7 +127,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->enterPlayer(Landroid/app/Activity;)V
 
@@ -144,7 +144,7 @@
     .end annotation
 
     .line 167
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-nez v0, :cond_0
 
@@ -152,11 +152,11 @@
 
     .line 168
     :cond_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
-    new-instance v1, Lcom/reactnativecommunity/webview/NetMirrorBridge$4;
+    new-instance v1, Lcom/reactnativecommunity/webview/OpenFlixBridge$4;
 
-    invoke-direct {v1, p0}, Lcom/reactnativecommunity/webview/NetMirrorBridge$4;-><init>(Lcom/reactnativecommunity/webview/NetMirrorBridge;)V
+    invoke-direct {v1, p0}, Lcom/reactnativecommunity/webview/OpenFlixBridge$4;-><init>(Lcom/reactnativecommunity/webview/OpenFlixBridge;)V
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -169,7 +169,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->exitPlayer(Landroid/app/Activity;)V
 
@@ -197,7 +197,7 @@
 
     const-string v0, ""
 
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-nez v1, :cond_0
 
@@ -276,7 +276,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDisplayController;->getPreferredRefreshRate(Landroid/app/Activity;)I
 
@@ -290,7 +290,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/NMDisplayController;->isAssistiveButtonEnabled(Landroid/content/Context;)Z
 
@@ -304,7 +304,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-static {v0, p1}, Lcom/reactnativecommunity/webview/NMDisplayController;->setAssistiveButtonEnabled(Landroid/app/Activity;Z)V
 
@@ -317,7 +317,7 @@
     .end annotation
 
     .line 83
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     const/16 v1, 0x3c
 
@@ -328,7 +328,7 @@
     .line 85
     :cond_0
     :try_start_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getWindowManager()Landroid/view/WindowManager;
 
@@ -364,7 +364,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -383,7 +383,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -402,7 +402,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -421,7 +421,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -441,7 +441,7 @@
     .end annotation
 
     .line 51
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     const-string v1, "[60]"
 
@@ -452,7 +452,7 @@
     .line 53
     :cond_0
     :try_start_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getWindowManager()Landroid/view/WindowManager;
 
@@ -610,7 +610,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mPrefs:Landroid/content/SharedPreferences;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mPrefs:Landroid/content/SharedPreferences;
 
     const-string v1, ""
 
@@ -657,7 +657,7 @@
     return v0
 
     :cond_0
-    iget-object v1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v1, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v1, :cond_1
 
@@ -697,7 +697,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -724,7 +724,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -741,7 +741,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mPrefs:Landroid/content/SharedPreferences;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mPrefs:Landroid/content/SharedPreferences;
 
     if-eqz v0, :cond_0
 
@@ -768,7 +768,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -787,7 +787,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     const/4 v1, 0x0
 
@@ -806,7 +806,7 @@
 
     const-string v1, "Display Refresh Rate Set to Dynamic (VRR)"
 
-    invoke-virtual {p0, v1}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->showToast(Ljava/lang/String;)V
+    invoke-virtual {p0, v1}, Lcom/reactnativecommunity/webview/OpenFlixBridge;->showToast(Ljava/lang/String;)V
 
     goto :goto_0
 
@@ -827,7 +827,7 @@
 
     move-result-object v1
 
-    invoke-virtual {p0, v1}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->showToast(Ljava/lang/String;)V
+    invoke-virtual {p0, v1}, Lcom/reactnativecommunity/webview/OpenFlixBridge;->showToast(Ljava/lang/String;)V
 
     :goto_0
     const/4 v1, 0x1
@@ -851,7 +851,7 @@
 
     move-result-object v0
 
-    invoke-virtual {p0, v0}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->showToast(Ljava/lang/String;)V
+    invoke-virtual {p0, v0}, Lcom/reactnativecommunity/webview/OpenFlixBridge;->showToast(Ljava/lang/String;)V
 
     return v1
 .end method
@@ -861,7 +861,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_1
 
@@ -870,9 +870,9 @@
     goto :goto_0
 
     :cond_0
-    new-instance v1, Lcom/reactnativecommunity/webview/NetMirrorBridge$5;
+    new-instance v1, Lcom/reactnativecommunity/webview/OpenFlixBridge$5;
 
-    invoke-direct {v1, p0, p1}, Lcom/reactnativecommunity/webview/NetMirrorBridge$5;-><init>(Lcom/reactnativecommunity/webview/NetMirrorBridge;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lcom/reactnativecommunity/webview/OpenFlixBridge$5;-><init>(Lcom/reactnativecommunity/webview/OpenFlixBridge;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -887,7 +887,7 @@
     .end annotation
 
     .line 38
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-nez v0, :cond_0
 
@@ -895,11 +895,11 @@
 
     .line 39
     :cond_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
-    new-instance v1, Lcom/reactnativecommunity/webview/NetMirrorBridge$1;
+    new-instance v1, Lcom/reactnativecommunity/webview/OpenFlixBridge$1;
 
-    invoke-direct {v1, p0, p1}, Lcom/reactnativecommunity/webview/NetMirrorBridge$1;-><init>(Lcom/reactnativecommunity/webview/NetMirrorBridge;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lcom/reactnativecommunity/webview/OpenFlixBridge$1;-><init>(Lcom/reactnativecommunity/webview/OpenFlixBridge;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -912,7 +912,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -931,7 +931,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/reactnativecommunity/webview/PlayerOrientationHelper;->toggleOrientation(Landroid/app/Activity;)Z
 
@@ -945,7 +945,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -960,7 +960,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -975,7 +975,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -1002,7 +1002,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -1017,7 +1017,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 
@@ -1050,7 +1050,7 @@
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge;->mActivity:Landroid/app/Activity;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge;->mActivity:Landroid/app/Activity;
 
     if-eqz v0, :cond_0
 

@@ -48,7 +48,7 @@
 
     iget-object p1, p0, Lcom/reactnativecommunity/webview/NMSettingsMediaPages$33;->val$ctx:Landroid/content/Context;
 
-    const-string v0, "app.netmirror.nmv2"
+    const-string v0, "app.openflix.nmv2"
 
     invoke-static {p1, v0}, Lcom/reactnativecommunity/webview/NMSettingsMediaPages;->access$700(Landroid/content/Context;Ljava/lang/String;)V
 

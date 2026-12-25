@@ -51,13 +51,13 @@
     :try_start_0
     iget-object v0, p0, Lcom/reactnativecommunity/webview/UIEnhancer$3;->val$webView:Landroid/webkit/WebView;
 
-    new-instance v1, Lcom/reactnativecommunity/webview/NetMirrorBridge;
+    new-instance v1, Lcom/reactnativecommunity/webview/OpenFlixBridge;
 
     iget-object v2, p0, Lcom/reactnativecommunity/webview/UIEnhancer$3;->val$act:Landroid/app/Activity;
 
-    invoke-direct {v1, v2}, Lcom/reactnativecommunity/webview/NetMirrorBridge;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v1, v2}, Lcom/reactnativecommunity/webview/OpenFlixBridge;-><init>(Landroid/app/Activity;)V
 
-    const-string v2, "NetMirrorNative"
+    const-string v2, "OpenFlixNative"
 
     invoke-virtual {v0, v1, v2}, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
 

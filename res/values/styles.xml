@@ -18,7 +18,7 @@
         <item name="android:windowExitAnimation">@anim/catalyst_push_up_out</item>
     </style>
     <style name="AppTheme" parent="@style/Theme.AppCompat.Light.NoActionBar">
-        <item name="android:windowAnimationStyle">@style/NetMirrorWindowAnimation</item>
+        <item name="android:windowAnimationStyle">@style/OpenFlixWindowAnimation</item>
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
@@ -1259,7 +1259,7 @@
         <item name="android:layout_margin">4.0dp</item>
         <item name="android:layout_weight">1.0</item>
     </style>
-    <style name="NetMirrorWindowAnimation" parent="@android:style/Animation.Activity">
+    <style name="OpenFlixWindowAnimation" parent="@android:style/Animation.Activity">
         <item name="android:windowEnterAnimation">@anim/nm_fade_in_900</item>
         <item name="android:windowExitAnimation">@anim/nm_fade_out_900</item>
         <item name="android:activityOpenEnterAnimation">@anim/nm_slide_in_right_900</item>

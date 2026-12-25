@@ -121,7 +121,7 @@
 
     .line 1832
     :try_start_1
-    const-string v1, "com.reactnativecommunity.webview.NetMirrorBridge"
+    const-string v1, "com.reactnativecommunity.webview.OpenFlixBridge"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
@@ -149,7 +149,7 @@
     move-result-object v1
 
     .line 1834
-    const-string v3, "NetMirrorNative"
+    const-string v3, "OpenFlixNative"
 
     invoke-virtual {v0, v1, v3}, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
     :try_end_1

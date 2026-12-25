@@ -33,8 +33,8 @@ TOOL_JARS = {
     "jcommander-1.82.jar": "https://repo1.maven.org/maven2/com/beust/jcommander/1.82/jcommander-1.82.jar",
 }
 DEFAULT_BASE_URL = (
-    "https://github.com/smartworldarafath/Netmirror/releases/download/"
-    "v3.8.0/NetMirror_v3.8.0.apk"
+    "https://github.com/smartworldarafath/OpenFlix/releases/download/"
+    "v3.8.0/OpenFlix_v3.8.0.apk"
 )
 TOOLS_DIR = Path(os.environ.get("OPENFLIX_TOOLS_DIR", Path.home() / ".cache" / "openflix-tools"))
 
@@ -79,7 +79,8 @@ def assemble_dex(out_path: Path):
 
 def patch_base_apk(base_apk: Path, out_apk: Path, classes_dex: Path, version_name: str, version_code: int):
     with zipfile.ZipFile(base_apk, "r") as zi:
-        manifest = patch_version(zi.read("AndroidManifest.xml"), version_name, version_code)
+        manifest_bytes = zi.read("AndroidManifest.xml")
+        manifest = patch_version(manifest_bytes, version_name, version_code)
         existing = set(zi.namelist())
 
     replacements = {
@@ -131,7 +132,7 @@ def sync_version_files(version_name: str, version_code: int):
     enhancer.write_text(re.sub(r"^  const NM_VERSION = '.*';", f"  const NM_VERSION = '{version_name}';", enhancer.read_text(), flags=re.M))
     enhancer.write_text(re.sub(r"^  const NM_BUILD = .*;", f"  const NM_BUILD = {version_code};", enhancer.read_text(), flags=re.M))
     ctrl = ROOT / "smali" / "com" / "reactnativecommunity" / "webview" / "NMSettingsController.smali"
-    ctrl.write_text(re.sub(r"Attached metadata: NetMirror v[0-9.]* ", f"Attached metadata: NetMirror v{version_name} ", ctrl.read_text()))
+    ctrl.write_text(re.sub(r"Attached metadata: OpenFlix v[0-9.]* ", f"Attached metadata: OpenFlix v{version_name} ", ctrl.read_text()))
 
 
 def main():

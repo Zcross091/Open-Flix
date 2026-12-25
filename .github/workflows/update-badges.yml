@@ -10,7 +10,7 @@ on:
     branches:
       - main
     paths:
-      - 'scripts/generate_netmirror_badges.js'
+      - 'scripts/generate_openflix_badges.js'
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
       - name: Regenerate Liquid Glass Badges
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/generate_netmirror_badges.js
+        run: node scripts/generate_openflix_badges.js
 
       - name: Commit updated badge SVGs if changed
         run: |

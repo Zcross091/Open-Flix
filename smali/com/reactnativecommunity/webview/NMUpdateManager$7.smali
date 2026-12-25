@@ -74,7 +74,7 @@
     .line 664
     move-object/from16 v7, p0
 
-    const-string v0, "NetMirror_"
+    const-string v0, "OpenFlix_"
 
     .line 665
     nop
@@ -127,7 +127,7 @@
     .line 675
     const-string v4, "User-Agent"
 
-    const-string v5, "NetMirror-Android"
+    const-string v5, "OpenFlix-Android"
 
     invoke-virtual {v1, v4, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 

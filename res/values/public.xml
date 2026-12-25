@@ -1509,7 +1509,7 @@
     <public type="style" name="Widget.Compat.NotificationActionContainer" id="0x7f0e017a" />
     <public type="style" name="Widget.Compat.NotificationActionText" id="0x7f0e017b" />
     <public type="style" name="redboxButton" id="0x7f0e017c" />
-    <public type="style" name="NetMirrorWindowAnimation" id="0x7f0e017d" />
+    <public type="style" name="OpenFlixWindowAnimation" id="0x7f0e017d" />
     <public type="xml" name="file_provider_paths" id="0x7f100000" />
     <public type="xml" name="rn_dev_preferences" id="0x7f100001" />
 </resources>

@@ -63,7 +63,7 @@
 
 .field private static final MAIN:Landroid/os/Handler;
 
-.field public static final PREFS_NAME:Ljava/lang/String; = "NetMirrorSettings"
+.field public static final PREFS_NAME:Ljava/lang/String; = "OpenFlixSettings"
 
 
 # direct methods
@@ -646,7 +646,7 @@
     .line 92
     :cond_0
     :try_start_0
-    const-string v6, "NetMirrorSettings"
+    const-string v6, "OpenFlixSettings"
 
     const/4 v7, 0x0
 
@@ -1477,7 +1477,7 @@
     .line 223
     :cond_0
     :try_start_0
-    const-string v1, "NetMirrorSettings"
+    const-string v1, "OpenFlixSettings"
 
     const/4 v2, 0x0
 
@@ -1564,7 +1564,7 @@
     .line 254
     :cond_1
     :try_start_0
-    const-string v1, "NetMirrorSettings"
+    const-string v1, "OpenFlixSettings"
 
     const/4 v2, 0x0
 
@@ -1870,7 +1870,7 @@
     move-result-object v0
 
     .line 179
-    const-string v1, "NetMirrorSettings"
+    const-string v1, "OpenFlixSettings"
 
     const/4 v2, 0x0
 
@@ -2003,7 +2003,7 @@
     .line 246
     :cond_1
     :try_start_0
-    const-string v0, "NetMirrorSettings"
+    const-string v0, "OpenFlixSettings"
 
     const/4 v1, 0x0
 
@@ -2141,7 +2141,7 @@
     move-result-object p2
 
     .line 234
-    const-string v0, "NetMirrorSettings"
+    const-string v0, "OpenFlixSettings"
 
     const/4 v1, 0x0
 

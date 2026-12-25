@@ -1,4 +1,4 @@
-.class public final Lapp/netmirror/nmv2/MainActivity;
+.class public final Lapp/openflix/nmv2/MainActivity;
 .super Ld1/s;
 .source "SourceFile"
 
@@ -306,7 +306,7 @@
 
     .line 2
     .line 3
-    invoke-virtual {p0}, Lapp/netmirror/nmv2/MainActivity;->q0()Ljava/lang/String;
+    invoke-virtual {p0}, Lapp/openflix/nmv2/MainActivity;->q0()Ljava/lang/String;
 
     .line 4
     .line 5
@@ -341,7 +341,7 @@
     .locals 1
 
     .line 1
-    const-string v0, "netmirror_beta"
+    const-string v0, "openflix_beta"
 
     .line 2
     .line 3

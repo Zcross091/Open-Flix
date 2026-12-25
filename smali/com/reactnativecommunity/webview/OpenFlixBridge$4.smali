@@ -1,6 +1,6 @@
-.class Lcom/reactnativecommunity/webview/NetMirrorBridge$4;
+.class Lcom/reactnativecommunity/webview/OpenFlixBridge$4;
 .super Ljava/lang/Object;
-.source "NetMirrorBridge.java"
+.source "OpenFlixBridge.java"
 
 # interfaces
 .implements Ljava/lang/Runnable;
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/reactnativecommunity/webview/NetMirrorBridge;->exitApp()V
+    value = Lcom/reactnativecommunity/webview/OpenFlixBridge;->exitApp()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,11 +18,11 @@
 
 
 # instance fields
-.field final synthetic this$0:Lcom/reactnativecommunity/webview/NetMirrorBridge;
+.field final synthetic this$0:Lcom/reactnativecommunity/webview/OpenFlixBridge;
 
 
 # direct methods
-.method constructor <init>(Lcom/reactnativecommunity/webview/NetMirrorBridge;)V
+.method constructor <init>(Lcom/reactnativecommunity/webview/OpenFlixBridge;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -34,7 +34,7 @@
     .end annotation
 
     .line 168
-    iput-object p1, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$4;->this$0:Lcom/reactnativecommunity/webview/NetMirrorBridge;
+    iput-object p1, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge$4;->this$0:Lcom/reactnativecommunity/webview/OpenFlixBridge;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,9 +48,9 @@
 
     .line 172
     :try_start_0
-    iget-object v0, p0, Lcom/reactnativecommunity/webview/NetMirrorBridge$4;->this$0:Lcom/reactnativecommunity/webview/NetMirrorBridge;
+    iget-object v0, p0, Lcom/reactnativecommunity/webview/OpenFlixBridge$4;->this$0:Lcom/reactnativecommunity/webview/OpenFlixBridge;
 
-    invoke-static {v0}, Lcom/reactnativecommunity/webview/NetMirrorBridge;->-$$Nest$fgetmActivity(Lcom/reactnativecommunity/webview/NetMirrorBridge;)Landroid/app/Activity;
+    invoke-static {v0}, Lcom/reactnativecommunity/webview/OpenFlixBridge;->-$$Nest$fgetmActivity(Lcom/reactnativecommunity/webview/OpenFlixBridge;)Landroid/app/Activity;
 
     move-result-object v0
 

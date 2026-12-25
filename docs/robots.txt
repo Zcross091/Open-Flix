@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://smartworldarafath.github.io/Netmirror/sitemap.xml
+Sitemap: https://smartworldarafath.github.io/OpenFlix/sitemap.xml
