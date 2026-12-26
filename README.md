@@ -25,7 +25,7 @@ maintained by [Zcross091](https://github.com/Zcross091).
 | :--- | :--- |
 | **App name** | OpenFlix |
 | **Package** | `app.openflix.nmv2` |
-| **Current version** | 3.8.1 (versionCode 30801) |
+| **Current version** | 3.8.2 (versionCode 30802) |
 | **Platform** | Android 8.1+ (API 27) — Target SDK 27, Min SDK 24 |
 | **Form factors** | Phones, tablets & foldables |
 | **Display** | 60Hz / 90Hz / 120Hz / Dynamic VRR (variable refresh rate) |
@@ -68,12 +68,12 @@ python3 scripts/generate_openflix_logo.py   # requires Pillow
 ## Build from source
 
 ```bash
-python3 scripts/build_signed_apk.py --version-name 3.8.1 --version-code 30801
+python3 scripts/build_signed_apk.py --version-name 3.8.2 --version-code 30802
 # custom output: add  --out dist/my.apk
 ```
 
 **Requirements:** `java`, `apksigner`, `zipalign` and `python3` on `PATH`
-(`Pillow` only for regenerating the logo). Output: `dist/OpenFlix_v3.8.1.apk`.
+(`Pillow` only for regenerating the logo). Output: `dist/OpenFlix_v3.8.2.apk`.
 
 The build (`scripts/build_signed_apk.py`):
 

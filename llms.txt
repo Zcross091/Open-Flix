@@ -19,7 +19,7 @@
 - **Privacy & Security:** Automated startup ad bypass, 0 media projection, 0 background audio capture, 0 location tracking
 - **In-App Updates:** Integrated GitHub Releases semver updater
 
-## Latest Release (v3.8.1)
+## Latest Release (v3.8.2)
 - Full rebrand to OpenFlix (`app.openflix.nmv2`) with the new play-ring gradient logo as launcher icon (all densities + adaptive foreground), startup animation logo, and in-app header icon.
 - Persistent committed signing key (`signing/openflix-release.jks`) so signed builds update in place; in-app updaters now read `Zcross091/Open-Flix` GitHub Releases.
 - CI: `build.yml` builds a signed APK artifact on every push; `release.yml` publishes a signed APK to a GitHub Release on every `v*` tag.
