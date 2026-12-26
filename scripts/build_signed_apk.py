@@ -4,9 +4,9 @@
 Steps:
   1. Assemble classes.dex from smali/ with smali 3.0.9.
   2. Patch a base APK (the upstream v3.8.0 APK by default) at the ZIP level:
-     replace AndroidManifest.xml (version fields), classes.dex and every
-     assets/ / lib/ / unknown/ file that exists in this repo; copy every
-     other entry unchanged.
+     replace AndroidManifest.xml (version fields and targetSdkVersion, default
+     27), classes.dex and every assets/ / lib/ / unknown/ file that exists in
+     this repo; copy every other entry unchanged.
   3. Zipalign, then sign with the committed fork key (signing/openflix-release.jks).
 
 The output is dist/OpenFlix_v<version>.apk and the version files are kept in
@@ -73,10 +73,10 @@ def assemble_dex(out_path: Path):
     )
 
 
-def patch_base_apk(base_apk: Path, out_apk: Path, classes_dex: Path, version_name: str, version_code: int):
+def patch_base_apk(base_apk: Path, out_apk: Path, classes_dex: Path, version_name: str, version_code: int, target_sdk: int | None = None):
     with zipfile.ZipFile(base_apk, "r") as zi:
         manifest_bytes = zi.read("AndroidManifest.xml")
-        manifest = patch_version(manifest_bytes, version_name, version_code)
+        manifest = patch_version(manifest_bytes, version_name, version_code, target_sdk)
         existing = set(zi.namelist())
 
     replacements = {
@@ -152,6 +152,7 @@ def main():
     ap.add_argument("--version-code", type=int, required=True)
     ap.add_argument("--base", help="Base APK to patch (default: cached upstream v3.8.0 APK)")
     ap.add_argument("--out", help="Output signed APK path")
+    ap.add_argument("--target-sdk", type=int, default=27, help="targetSdkVersion to set in the manifest (default: 27, so the APK installs on Android 9+ devices)")
     args = ap.parse_args()
 
     out = Path(args.out) if args.out else ROOT / "dist" / f"OpenFlix_v{args.version_name}.apk"
@@ -170,7 +171,7 @@ def main():
 
         unaligned = tmpdir / "unaligned.apk"
         aligned = tmpdir / "aligned.apk"
-        patch_base_apk(base, unaligned, classes_dex, args.version_name, args.version_code)
+        patch_base_apk(base, unaligned, classes_dex, args.version_name, args.version_code, args.target_sdk)
 
         print("==> Zipaligning")
         subprocess.run(["zipalign", "-f", "-p", "4", str(unaligned), str(aligned)], check=True)

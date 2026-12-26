@@ -60,7 +60,7 @@ def build_string_pool(pool, strings):
     return header + struct.pack(f"<{len(offsets)}I", *offsets) + bytes(body) + pool["styles_blob"]
 
 
-def patch_version(axml: bytes, version_name: str, version_code: int) -> bytes:
+def patch_version(axml: bytes, version_name: str, version_code: int, target_sdk: int | None = None) -> bytes:
     (chunk_type, header_size, chunk_size) = struct.unpack_from("<HHI", axml, 0)
     assert chunk_type == 0x0003, "not an AXML file"
     pool = parse_string_pool(axml[8:])
@@ -105,14 +105,16 @@ def patch_version(axml: bytes, version_name: str, version_code: int) -> bytes:
                 elif attr_name == "versionName":
                     struct.pack_into("<I", data, a + 8, name_idx)
                     struct.pack_into("<HBBI", data, a + 12, tv_size, tv_res0, 0x03, name_idx)
+                elif attr_name == "targetSdkVersion" and target_sdk is not None:
+                    struct.pack_into("<I", data, a + 16, target_sdk)
         pos += csize
     return bytes(data)
 
 
-def patch_apk(in_apk: Path, out_apk: Path, version_name: str, version_code: int):
+def patch_apk(in_apk: Path, out_apk: Path, version_name: str, version_code: int, target_sdk: int | None = None):
     with zipfile.ZipFile(in_apk, "r") as zi:
         axml = zi.read("AndroidManifest.xml")
-        patched = patch_version(axml, version_name, version_code)
+        patched = patch_version(axml, version_name, version_code, target_sdk)
         with zipfile.ZipFile(out_apk, "w") as zo:
             for item in zi.infolist():
                 data = patched if item.filename == "AndroidManifest.xml" else zi.read(item.filename)

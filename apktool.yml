@@ -5,7 +5,7 @@ usesFramework:
   - 1
 sdkInfo:
   minSdkVersion: 24
-  targetSdkVersion: 35
+  targetSdkVersion: 27
 versionInfo:
   versionCode: 30801
   versionName: 3.8.1

@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/Zcross091/Open-Flix/releases/latest"><img src="https://img.shields.io/github/v/release/Zcross091/Open-Flix?style=for-the-badge" alt="Latest release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Zcross091/Open-Flix?style=for-the-badge" alt="License: AGPL-3.0" /></a>
-  <img src="https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0+ (API 24)" />
+  <img src="https://img.shields.io/badge/Android-8.1%2B%20(API%2027)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.1+ (API 27)" />
 </p>
 
 **OpenFlix** is an ad-free, privacy-hardened Android streaming APK with a redesigned
@@ -26,7 +26,7 @@ maintained by [Zcross091](https://github.com/Zcross091).
 | **App name** | OpenFlix |
 | **Package** | `app.openflix.nmv2` |
 | **Current version** | 3.8.1 (versionCode 30801) |
-| **Platform** | Android 7.0+ — Min SDK 24 / Target SDK 35 (Android 15) |
+| **Platform** | Android 8.1+ (API 27) — Target SDK 27, Min SDK 24 |
 | **Form factors** | Phones, tablets & foldables |
 | **Display** | 60Hz / 90Hz / 120Hz / Dynamic VRR (variable refresh rate) |
 | **UI** | Liquid Glass floating dock, Grey Dark / AMOLED Dark / Light themes |
@@ -82,9 +82,14 @@ The build (`scripts/build_signed_apk.py`):
    (used only as the resource scaffold) with the current `smali/`,
    `assets/`, `lib/` and `unknown/` files (mirroring deletions),
    `res/mipmap-*/*.png` launcher icons,
-   and the `versionName`/`versionCode`/package fields in the compiled manifest
+   and the `versionName`/`versionCode`/package fields plus
+   `targetSdkVersion` in the compiled manifest
    (`scripts/patch_axml_version.py`),
 3. zipaligns and signs with the committed fork key (below), then verifies.
+
+By default the build sets `targetSdkVersion` to **27** (Android 8.1+), so the
+single universal APK (all four ABIs: arm64-v8a, armeabi-v7a, x86, x86_64)
+installs on Android 9+ devices and up. Override with `--target-sdk N`.
 
 > **Note:** `base/OpenFlix_v3.8.0.apk` is ~51 MB, so Git may warn about large
 > files — that is expected; no Git LFS is required.

@@ -1,6 +1,6 @@
 # OpenFlix (Ad-Free, Privacy-Hardened Android App)
 
-> Official OpenFlix Android repository by [Zcross091](https://github.com/Zcross091). A modernized, privacy-audited, ad-free Android streaming client featuring automated verification bypass, Liquid Glass UI, Tri-Mode Themes (Grey Dark, AMOLED Dark, Light), 120Hz/VRR refresh-rate control, and tablet optimization targeting Android 15 (SDK 35).
+> Official OpenFlix Android repository by [Zcross091](https://github.com/Zcross091). A modernized, privacy-audited, ad-free Android streaming client featuring automated verification bypass, Liquid Glass UI, Tri-Mode Themes (Grey Dark, AMOLED Dark, Light), 120Hz/VRR refresh-rate control, and tablet optimization targeting Android 8.1+ (targetSdkVersion 27, so the APK installs on Android 9+ devices).
 
 ## Authoritative URLs
 - GitHub Repository: https://github.com/Zcross091/Open-Flix
@@ -13,7 +13,7 @@
 - **Application Name:** OpenFlix (`app.openflix.nmv2`)
 - **Maintainer:** Zcross091
 - **Platform:** Android (Phone & Tablet, ARM64 / Universal)
-- **Target SDK:** Android 15 (API Level 35), Min SDK 24
+- **Target SDK:** Android 8.1+ (API Level 27), Min SDK 24
 - **Display & Motion:** 60Hz, 90Hz, 120Hz Ultra Smooth, and Dynamic Variable Refresh Rate (VRR)
 - **UI & Themes:** Floating Glass Pill Dock, Grey Dark, Pure `#000000` AMOLED Dark, Light Mode, Native Settings Suite
 - **Privacy & Security:** Automated startup ad bypass, 0 media projection, 0 background audio capture, 0 location tracking
