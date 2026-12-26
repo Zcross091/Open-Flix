@@ -76,9 +76,11 @@ def patch_version(axml: bytes, version_name: str, version_code: int, target_sdk:
     if name_idx is None:
         name_idx = len(strings)
         strings.append(version_name)
+    old_pkg = "app.netmirror.nmv2"
+    new_pkg = "app.openflix.nmv2"
     for i, s in enumerate(strings):
-        if s == "app.netmirror.nmv2":
-            strings[i] = "app.openflix.nmv2"
+        if s == old_pkg or s.startswith(old_pkg + "."):
+            strings[i] = new_pkg + s[len(old_pkg):]
     new_pool_chunk = build_string_pool(pool, strings)
     rest = axml[pool_end:]
     data = bytearray(axml[:8] + new_pool_chunk + rest)
