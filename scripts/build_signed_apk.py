@@ -84,6 +84,15 @@ def patch_base_apk(base_apk: Path, out_apk: Path, classes_dex: Path, version_nam
         "classes.dex": classes_dex.read_bytes(),
     }
     additions = {}
+    # launcher icons live in the compiled APK at the same res/mipmap-* paths;
+    # only .png files may be copied verbatim (the .xml ones are binary there)
+    for p in sorted((ROOT / "res").glob("mipmap-*/*.png")):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel in existing:
+            replacements[rel] = p.read_bytes()
+        else:
+            additions[rel] = p.read_bytes()
+
     for prefix in ("assets/", "lib/", "unknown/"):
         folder = ROOT / prefix
         if not folder.exists():
@@ -100,6 +109,12 @@ def patch_base_apk(base_apk: Path, out_apk: Path, classes_dex: Path, version_nam
         n for n in existing
         if n.startswith("META-INF/") and n.upper().endswith((".SF", ".RSA", ".DSA", ".EC", ".MF"))
     }
+    # mirror deletions: base entries under the replaced trees that no longer
+    # exist in the repo (e.g. the old nm_n_logo.jpg) must not ship
+    remove.update(
+        n for n in existing
+        if n.startswith(("assets/", "lib/", "unknown/")) and not (ROOT / n).is_file()
+    )
     with zipfile.ZipFile(base_apk, "r") as zi, zipfile.ZipFile(out_apk, "w") as zo:
         for item in zi.infolist():
             if item.filename in remove:

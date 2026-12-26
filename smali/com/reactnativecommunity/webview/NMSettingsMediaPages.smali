@@ -715,7 +715,7 @@
     invoke-virtual {v2, v3}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
     .line 1276
-    const-string v3, "nm_n_logo.jpg"
+    const-string v3, "openflix_logo.jpg"
 
     invoke-static {v8, v3}, Lcom/reactnativecommunity/webview/NMSettingsStore;->loadAssetBitmap(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
 
