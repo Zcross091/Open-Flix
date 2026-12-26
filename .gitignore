@@ -2,6 +2,7 @@
 build/
 dist/
 *.apk
+!base/OpenFlix_v3.8.0.apk
 *.apks
 *.aab
 *.dex

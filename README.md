@@ -30,9 +30,8 @@ python3 scripts/build_signed_apk.py --version-name 3.8.1 --version-code 30801
 Requires `java`, `apksigner` and `zipalign` on `PATH`. Output:
 `dist/OpenFlix_v3.8.1.apk`.
 
-The build patches a base APK (upstream v3.8.0, used only as the resource
-scaffold). Place it at `~/.cache/openflix-tools/base_v3.8.0.apk` or pass
-`--base <path>`.
+The build patches a base APK (v3.8.0, used only as the resource
+scaffold). The base APK is stored in the repo at `base/OpenFlix_v3.8.0.apk`.
 
 The build:
 1. assembles `classes.dex` from `smali/`,

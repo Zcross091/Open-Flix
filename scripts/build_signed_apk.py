@@ -147,11 +147,10 @@ def main():
         classes_dex = tmpdir / "classes.dex"
         assemble_dex(classes_dex)
 
-        base = Path(args.base) if args.base else TOOLS_DIR / "base_v3.8.0.apk"
+        base = Path(args.base) if args.base else ROOT / "base" / "OpenFlix_v3.8.0.apk"
         if args.base is None and not base.exists():
             raise SystemExit(
-                "Base APK not found. Place it at " + str(TOOLS_DIR / "base_v3.8.0.apk") +
-                " (or pass --base <path>)."
+                "Base APK not found at " + str(base) + " (or pass --base <path>)."
             )
 
         unaligned = tmpdir / "unaligned.apk"
