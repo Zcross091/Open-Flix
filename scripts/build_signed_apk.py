@@ -32,10 +32,6 @@ TOOL_JARS = {
     "guava-33.4.0-jre.jar": "https://repo1.maven.org/maven2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.jar",
     "jcommander-1.82.jar": "https://repo1.maven.org/maven2/com/beust/jcommander/1.82/jcommander-1.82.jar",
 }
-DEFAULT_BASE_URL = (
-    "https://github.com/smartworldarafath/OpenFlix/releases/download/"
-    "v3.8.0/OpenFlix_v3.8.0.apk"
-)
 TOOLS_DIR = Path(os.environ.get("OPENFLIX_TOOLS_DIR", Path.home() / ".cache" / "openflix-tools"))
 
 
@@ -153,9 +149,10 @@ def main():
 
         base = Path(args.base) if args.base else TOOLS_DIR / "base_v3.8.0.apk"
         if args.base is None and not base.exists():
-            print(f"==> Downloading base APK from {DEFAULT_BASE_URL}")
-            TOOLS_DIR.mkdir(parents=True, exist_ok=True)
-            urllib.request.urlretrieve(DEFAULT_BASE_URL, base)
+            raise SystemExit(
+                "Base APK not found. Place it at " + str(TOOLS_DIR / "base_v3.8.0.apk") +
+                " (or pass --base <path>)."
+            )
 
         unaligned = tmpdir / "unaligned.apk"
         aligned = tmpdir / "aligned.apk"
