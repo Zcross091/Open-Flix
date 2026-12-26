@@ -1,17 +1,17 @@
 # OpenFlix (Ad-Free, Privacy-Hardened Android App)
 
-> Official OpenFlix Android repository by [smartworldarafath](https://github.com/smartworldarafath). A modernized, privacy-audited, ad-free Android streaming client featuring automated verification bypass, Liquid Glass UI, Tri-Mode Themes (Grey Dark, AMOLED Dark, Light), 120Hz/VRR refresh-rate control, and tablet optimization targeting Android 15 (SDK 35).
+> Official OpenFlix Android repository by [Zcross091](https://github.com/Zcross091). A modernized, privacy-audited, ad-free Android streaming client featuring automated verification bypass, Liquid Glass UI, Tri-Mode Themes (Grey Dark, AMOLED Dark, Light), 120Hz/VRR refresh-rate control, and tablet optimization targeting Android 15 (SDK 35).
 
 ## Authoritative URLs
-- GitHub Repository: https://github.com/smartworldarafath/OpenFlix
-- Project Landing Page: https://smartworldarafath.github.io/OpenFlix/
-- APK Releases & Changelog: https://github.com/smartworldarafath/OpenFlix/releases
-- Latest Release Feed: https://github.com/smartworldarafath/OpenFlix/releases/latest
-- Maintainer Profile: https://github.com/smartworldarafath
+- GitHub Repository: https://github.com/Zcross091/Open-Flix
+- Project Landing Page: https://zcross091.github.io/Open-Flix/
+- APK Releases & Changelog: https://github.com/Zcross091/Open-Flix/releases
+- Latest Release Feed: https://github.com/Zcross091/Open-Flix/releases/latest
+- Maintainer Profile: https://github.com/Zcross091
 
 ## Core Specifications
 - **Application Name:** OpenFlix (`app.openflix.nmv2`)
-- **Maintainer:** smartworldarafath
+- **Maintainer:** Zcross091
 - **Platform:** Android (Phone & Tablet, ARM64 / Universal)
 - **Target SDK:** Android 15 (API Level 35), Min SDK 24
 - **Display & Motion:** 60Hz, 90Hz, 120Hz Ultra Smooth, and Dynamic Variable Refresh Rate (VRR)
@@ -19,8 +19,11 @@
 - **Privacy & Security:** Automated startup ad bypass, 0 media projection, 0 background audio capture, 0 location tracking
 - **In-App Updates:** Integrated GitHub Releases semver updater
 
-## Latest Release (v3.7.0)
-- New 3D `'N'` Canvas intro, loading, and offline animations; accurate 1-second session verification counter with 24h/~35s notice and timeout auto-retry; resolution-matched 90Hz default with 60/90/120Hz and Dynamic Variable Refresh Rate (VRR); dedicated `Settings -> Advanced -> Assistive -> S-Button` toggle (default Off); smoother Settings subpage exit animations; and strict zero-background execution on exit.
+## Latest Release (v3.8.1)
+- Full rebrand to OpenFlix (`app.openflix.nmv2`) with the new play-ring gradient logo as launcher icon (all densities + adaptive foreground), startup animation logo, and in-app header icon.
+- Persistent committed signing key (`signing/openflix-release.jks`) so signed builds update in place; in-app updaters now read `Zcross091/Open-Flix` GitHub Releases.
+- CI: `build.yml` builds a signed APK artifact on every push; `release.yml` publishes a signed APK to a GitHub Release on every `v*` tag.
+- Base scaffold APK committed at `base/OpenFlix_v3.8.0.apk`; builds via `scripts/build_signed_apk.py`.
 
 ## Key Features
 1. **Automated Ad-Free Experience:** Eliminates intrusive redirects and startup verification interruptions without manual browser hops.
@@ -30,6 +33,6 @@
 5. **Native Android Back Stack:** Authoritative `pressfromAPP` routing across video player overlays, modals, search, and nested Settings screens.
 
 ## Frequently Asked Questions
-- **Where is the official OpenFlix APK hosted?** All signed release builds and changelogs are published exclusively on [GitHub Releases](https://github.com/smartworldarafath/OpenFlix/releases).
+- **Where is the official OpenFlix APK hosted?** All signed release builds and changelogs are published exclusively on [GitHub Releases](https://github.com/Zcross091/Open-Flix/releases).
 - **Is OpenFlix safe and privacy-hardened?** Yes. Unnecessary telemetry hooks and invasive permissions (location, background audio recording, screen projection) have been audited and removed.
 - **Does it work on high-refresh-rate phones and Android tablets?** Yes. OpenFlix supports 60Hz, 90Hz, 120Hz, and Dynamic VRR displays, as well as tablet and foldable form factors.
