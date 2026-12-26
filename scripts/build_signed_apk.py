@@ -31,6 +31,10 @@ TOOL_JARS = {
     "smali-dexlib2-3.0.9.jar": "https://maven.google.com/com/android/tools/smali/smali-dexlib2/3.0.9/smali-dexlib2-3.0.9.jar",
     "guava-33.4.0-jre.jar": "https://repo1.maven.org/maven2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.jar",
     "jcommander-1.82.jar": "https://repo1.maven.org/maven2/com/beust/jcommander/1.82/jcommander-1.82.jar",
+    # smali runtime dependencies (from the smali 3.0.9 POM)
+    "antlr-3.5.2.jar": "https://repo1.maven.org/maven2/org/antlr/antlr/3.5.2/antlr-3.5.2.jar",
+    "antlr-runtime-3.5.2.jar": "https://repo1.maven.org/maven2/org/antlr/antlr-runtime/3.5.2/antlr-runtime-3.5.2.jar",
+    "stringtemplate-3.2.1.jar": "https://repo1.maven.org/maven2/org/antlr/stringtemplate/3.2.1/stringtemplate-3.2.1.jar",
 }
 TOOLS_DIR = Path(os.environ.get("OPENFLIX_TOOLS_DIR", Path.home() / ".cache" / "openflix-tools"))
 
@@ -54,9 +58,6 @@ def ensure_tools():
             print(f"==> Downloading {name}")
             urllib.request.urlretrieve(url, p)
         paths.append(str(p))
-    antlr = "/usr/share/java/antlr3-runtime.jar"
-    if Path(antlr).exists():
-        paths.append(antlr)
     return ":".join(paths)
 
 
