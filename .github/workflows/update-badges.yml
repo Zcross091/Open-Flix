@@ -39,7 +39,7 @@ jobs:
           git add art/badges/dark/*.svg art/badges/light/*.svg
           if ! git diff --cached --quiet; then
             git commit -m "chore(badges): update live liquid glass download and visitor pills"
-            git push
+            git push origin HEAD:main
           else
             echo "No badge changes to commit."
           fi
